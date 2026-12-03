@@ -1,0 +1,17 @@
+---
+- name: Verify Grafana is healthy
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Query Grafana health endpoint
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3000/api/health
+      register: grafana_health
+      until: grafana_health.status == 200
+      retries: 10
+      delay: 2
+
+    - name: Verify Grafana can reach its database
+      ansible.builtin.assert:
+        that:
+          - grafana_health.json.database == "ok"

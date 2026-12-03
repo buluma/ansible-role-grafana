@@ -1,4 +1,15 @@
 ---
+- name: configure | Gather installed Grafana package version
+  ansible.builtin.package_facts:
+
+- name: configure | Select alerting configuration for installed Grafana
+  ansible.builtin.set_fact:
+    _grafana_unified_alerting: >-
+      {{
+        (ansible_facts.packages.grafana | default(ansible_facts.packages['grafana-rpi'] | default([]))
+          | first).version is version('11.0.0', '>=')
+      }}
+
 - name: configure | Ensure grafana configuration directories exist
   ansible.builtin.file:
     path: "{{ item }}"

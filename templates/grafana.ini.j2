@@ -105,6 +105,13 @@ enabled = true
 path = {{ grafana_data_dir }}/dashboards
 
 # Alerting
+{% if _grafana_unified_alerting %}
+[unified_alerting]
+enabled = {{ (grafana_alerting != {}) | lower }}
+{% if 'execute_alerts' in grafana_alerting %}
+execute_alerts = {{ grafana_alerting.execute_alerts | lower }}
+{% endif %}
+{% else %}
 [alerting]
 {% if grafana_alerting != {} %}
 enabled = true
@@ -115,6 +122,7 @@ enabled = true
 {%   endfor %}
 {% else %}
 enabled = false
+{% endif %}
 {% endif %}
 
 # SMTP and email config
