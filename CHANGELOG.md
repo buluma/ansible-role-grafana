@@ -8,6 +8,10 @@
 
 - Update buluma/todo-to-issue-action@v1.0.1 @buluma [\#11](https://github.com/buluma/ansible-role-grafana/issues/11)
 
+**Merged pull requests:**
+
+- Refresh Grafana role and restore CI [\#12](https://github.com/buluma/ansible-role-grafana/pull/12) ([buluma](https://github.com/buluma))
+
 ## [v0.1.0](https://github.com/buluma/ansible-role-grafana/tree/v0.1.0) (2022-03-28)
 
 [Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/e4fd2686500ac9573ec81b3f9323dcd12aa485a0...v0.1.0)
