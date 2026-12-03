@@ -1,10 +1,10 @@
-# Ansible role [grafana](https://galaxy.ansible.com/ui/standalone/roles/buluma/grafana/documentation)
+# [Ansible role grafana](#ansible-role-grafana)
 
 Grafana - platform for analytics and monitoring
 
-|GitHub|Version|Issues|Pull Requests|Downloads|
-|------|-------|------|-------------|---------|
-|[![github](https://github.com/buluma/ansible-role-grafana/actions/workflows/molecule.yml/badge.svg)](https://github.com/buluma/ansible-role-grafana/actions/workflows/molecule.yml)|[![Version](https://img.shields.io/github/release/buluma/ansible-role-grafana.svg)](https://github.com/buluma/ansible-role-grafana/releases/)|[![Issues](https://img.shields.io/github/issues/buluma/ansible-role-grafana.svg)](https://github.com/buluma/ansible-role-grafana/issues/)|[![PullRequests](https://img.shields.io/github/issues-pr-closed-raw/buluma/ansible-role-grafana.svg)](https://github.com/buluma/ansible-role-grafana/pulls/)|[![Ansible Role](https://img.shields.io/ansible/role/d/buluma/grafana)](https://galaxy.ansible.com/ui/standalone/roles/buluma/grafana/documentation)|
+|GitHub|Issues|Pull Requests|Version|Downloads|
+|------|------|-------------|-------|---------|
+|[![github](https://github.com/buluma/ansible-role-grafana/actions/workflows/molecule.yml/badge.svg)](https://github.com/buluma/ansible-role-grafana/actions/workflows/molecule.yml)|[![Issues](https://img.shields.io/github/issues/buluma/ansible-role-grafana.svg)](https://github.com/buluma/ansible-role-grafana/issues/)|[![PullRequests](https://img.shields.io/github/issues-pr-closed-raw/buluma/ansible-role-grafana.svg)](https://github.com/buluma/ansible-role-grafana/pulls/)|[![Version](https://img.shields.io/github/release/buluma/ansible-role-grafana.svg)](https://github.com/buluma/ansible-role-grafana/releases/)|[![Ansible Role](https://img.shields.io/ansible/role/d/buluma/grafana)](https://galaxy.ansible.com/ui/standalone/roles/buluma/grafana/documentation)|
 
 ## [Example Playbook](#example-playbook)
 
@@ -18,7 +18,7 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
   gather_facts: yes
 
   roles:
-    - role: buluma.grafana
+    - role: ansible-role-grafana
       vars:
         grafana_security:
           admin_user: admin
@@ -309,13 +309,13 @@ grafana_panels: {}
 
 The following roles are used to prepare a system. You can prepare your system in another way.
 
-| Requirement | GitHub | Version |
-|-------------|--------|--------|
-|[buluma.bootstrap](https://galaxy.ansible.com/buluma/bootstrap)|[![Ansible Molecule](https://github.com/buluma/ansible-role-bootstrap/actions/workflows/molecule.yml/badge.svg)](https://github.com/buluma/ansible-role-bootstrap/actions/workflows/molecule.yml)|[![Version](https://img.shields.io/github/release/buluma/ansible-role-bootstrap.svg)](https://github.com/shadowwalker/ansible-role-bootstrap)|
+| Requirement | GitHub |
+|-------------|--------|
+|[buluma.bootstrap](https://galaxy.ansible.com/buluma/bootstrap)|[![Build Status GitHub](https://github.com/buluma/ansible-role-bootstrap/workflows/Ansible%20Molecule/badge.svg)](https://github.com/buluma/ansible-role-bootstrap/actions)|
 
 ## [Context](#context)
 
-This role is a part of many compatible roles. Have a look at [the documentation of these roles](https://buluma.github.io/) for further information.
+This role is part of many compatible roles. Have a look at [the documentation of these roles](https://buluma.github.io/) for further information.
 
 Here is an overview of related roles:
 
@@ -327,28 +327,23 @@ This role has been tested on these [container images](https://hub.docker.com/u/b
 
 |container|tags|
 |---------|----|
-|[Ubuntu](https://hub.docker.com/repository/docker/buluma/ubuntu/general)|all|
-|[Debian](https://hub.docker.com/repository/docker/buluma/debian/general)|all|
-|[EL](https://hub.docker.com/repository/docker/buluma/enterpriselinux/general)|all|
-|[Fedora](https://hub.docker.com/repository/docker/buluma/fedora/general)|all|
+|[EL](https://hub.docker.com/r/buluma/docker-molecule-images)|all|
+|[Debian](https://hub.docker.com/r/buluma/docker-molecule-images)|all|
+|[Fedora](https://hub.docker.com/r/buluma/docker-molecule-images)|all|
+|[Ubuntu](https://hub.docker.com/r/buluma/docker-molecule-images)|all|
 
-The minimum version of Ansible required is 2.12, tests have been done to:
+The minimum version of Ansible required is 2.12, tests have been done on:
 
 - The previous version.
 - The current version.
 - The development version.
 
-If you find issues, please register them in [GitHub](https://github.com/buluma/ansible-role-grafana/issues)
-
-## [Changelog](#changelog)
-
-[Role History](https://github.com/buluma/ansible-role-grafana/blob/master/CHANGELOG.md)
+If you find issues, please register them on [GitHub](https://github.com/buluma/ansible-role-grafana/issues).
 
 ## [License](#license)
 
-[Apache-2.0](https://github.com/buluma/ansible-role-grafana/blob/master/LICENSE)
+[Apache-2.0](https://github.com/buluma/ansible-role-grafana/blob/master/LICENSE).
 
 ## [Author Information](#author-information)
 
-[Shadow Walker](https://buluma.github.io/)
-
+[buluma](https://buluma.github.io/)

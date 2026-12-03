@@ -1,35 +1,34 @@
 ---
-- become: false
+- name: dashboards | Dashboard setup
+  become: false
   delegate_to: localhost
   run_once: true
-  - name: dashboards | Dashboard setup
-    block:
-      - name: dashboards | Create local grafana dashboard directory
-        ansible.builtin.tempfile:
-          state: directory
-        register: _tmp_dashboards
-        changed_when: false
-        check_mode: false
+  block:
+    - name: dashboards | Create local grafana dashboard directory
+      ansible.builtin.tempfile:
+        state: directory
+      register: _tmp_dashboards
+      changed_when: false
+      check_mode: false
 
-      # Use curl to solve issue #77
-      - name: dashboards | Download grafana dashboard from grafana.net to local directory
-        command: >
-          curl --fail --compressed
-          https://grafana.com/api/dashboards/{{ item.dashboard_id }}/revisions/{{ item.revision_id }}/download
-          -o {{ _tmp_dashboards.path }}/{{ item.dashboard_id }}.json
-        args:
-          creates: "{{ _tmp_dashboards.path }}/{{ item.dashboard_id }}.json"
-          warn: false
-        register: _download_dashboards
-        until: _download_dashboards is succeeded
-        retries: 5
-        delay: 2
-        with_items: "{{ grafana_dashboards }}"
-        when: grafana_dashboards | length > 0
-        changed_when: false
-        check_mode: false
-        tags:
-          - skip_ansible_lint
+    # Use curl to solve issue #77
+    - name: dashboards | Download grafana dashboard from grafana.net to local directory
+      ansible.builtin.command: >
+        curl --fail --compressed
+        https://grafana.com/api/dashboards/{{ item.dashboard_id }}/revisions/{{ item.revision_id }}/download
+        -o {{ _tmp_dashboards.path }}/{{ item.dashboard_id }}.json
+      args:
+        creates: "{{ _tmp_dashboards.path }}/{{ item.dashboard_id }}.json"
+      register: _download_dashboards
+      until: _download_dashboards is succeeded
+      retries: 5
+      delay: 2
+      with_items: "{{ grafana_dashboards }}"
+      when: grafana_dashboards | length > 0
+      changed_when: false
+      check_mode: false
+      tags:
+        - skip_ansible_lint
 
     # As noted in [1] an exported dashboard replaces the exporter's datasource
     # name with a representative name, something like 'DS_GRAPHITE'. The name
@@ -63,15 +62,14 @@
     # This regex can be tested and understood better by looking at the
     # matches and non-matches in https://regex101.com/r/f4Gkvg/6
 
-      - name: dashboards | Set the correct data source name in the dashboard
-        ansible.builtin.replace:
-          dest: "{{ _tmp_dashboards.path }}/{{ item.dashboard_id }}.json"
-          regexp: '"(?:\${)?DS_[A-Z0-9_-]+(?:})?"'
-          replace: '"{{ item.datasource }}"'
-        changed_when: false
-        with_items: "{{ grafana_dashboards }}"
-        when: grafana_dashboards | length > 0
-
+    - name: dashboards | Set the correct data source name in the dashboard
+      ansible.builtin.replace:
+        dest: "{{ _tmp_dashboards.path }}/{{ item.dashboard_id }}.json"
+        regexp: '"(?:\${)?DS_[A-Z0-9_-]+(?:})?"'
+        replace: '"{{ item.datasource }}"'
+      changed_when: false
+      with_items: "{{ grafana_dashboards }}"
+      when: grafana_dashboards | length > 0
 - name: dashboards | Import grafana dashboards through API
   ansible.builtin.uri:
     url: "{{ grafana_api_url }}/api/dashboards/db"
@@ -106,7 +104,8 @@
 #   with_fileglob:
 #     - "/tmp/dashboards/*"
 
-- when: grafana_use_provisioning
+- name: dashboards | Manage provisioned dashboards
+  when: grafana_use_provisioning
   block:
     - name: dashboards | Create/Update dashboards file (provisioning)
       become: true
@@ -124,7 +123,7 @@
         backup: false
         owner: root
         group: grafana
-        mode: 0640
+        mode: "0640"
       notify: Restart grafana
 
     - name: dashboards | Register previously copied dashboards
@@ -141,7 +140,7 @@
       ansible.builtin.copy:
         src: "{{ item }}"
         dest: "{{ grafana_data_dir }}/dashboards/{{ item | basename }}"
-        mode: 0644
+        mode: "0644"
       with_fileglob:
         - "{{ _tmp_dashboards.path }}/*"
         - "{{ grafana_dashboards_dir }}/*.json"
@@ -159,5 +158,5 @@
       ansible.builtin.file:
         path: "{{ item }}"
         state: absent
-      with_items: "{{ _dashboards_present_list | difference( _dashboards_copied_list ) }}"
+      with_items: "{{ _dashboards_present_list | difference(_dashboards_copied_list) }}"
       when: grafana_provisioning_synced

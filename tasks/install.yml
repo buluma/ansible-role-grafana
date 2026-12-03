@@ -27,6 +27,7 @@
 
 - name: install | Clean apt cache
   ansible.builtin.command: apt clean
+  changed_when: _old_grafana_pkgs is changed
   when:
     - _old_grafana_pkgs is changed
     - ansible_pkg_mgr == "apt"
@@ -37,36 +38,48 @@
     dest: "/etc/yum.repos.d/{{ grafana_yum_repo_template | basename | regex_replace('\\.j2$', '') }}"
     force: true
     backup: true
-    mode: 0644
+    mode: "0644"
   when:
     - ansible_pkg_mgr in ['yum', 'dnf']
     - grafana_manage_repo
 
 - name: install | Signing key import
+  when:
+    - ansible_pkg_mgr == "apt"
+    - grafana_manage_repo
+  environment: "{{ grafana_environment }}"
   block:
-    - name: install | Import grafana GPG signing key [Debian/Ubuntu]
-      ansible.builtin.apt_key:
-        url: "https://packages.grafana.com/gpg.key"
-        state: present
-        validate_certs: false
-      register: _add_apt_key
-      until: _add_apt_key is succeeded
+    - name: install | Create APT keyring directory
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: "0755"
+
+    - name: install | Download Grafana repository signing key
+      ansible.builtin.get_url:
+        url: https://apt.grafana.com/gpg.key
+        dest: /etc/apt/keyrings/grafana.asc
+        mode: "0644"
+      register: _grafana_apt_key
+      until: _grafana_apt_key is succeeded
       retries: 5
       delay: 2
 
-    - name: install | Add grafana repository [Debian/Ubuntu]
+    - name: install | Remove the legacy Grafana APT source
       ansible.builtin.apt_repository:
         repo: deb https://packages.grafana.com/oss/deb stable main
+        state: absent
+        update_cache: false
+
+    - name: install | Add grafana repository [Debian/Ubuntu]
+      ansible.builtin.apt_repository:
+        repo: deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stable main
         state: present
         update_cache: true
       register: _update_apt_cache
       until: _update_apt_cache is succeeded
       retries: 5
       delay: 2
-  when:
-    - ansible_pkg_mgr == "apt"
-    - grafana_manage_repo
-  environment: "{{ grafana_environment }}"
 
 - name: install | Install grafana
   ansible.builtin.package:

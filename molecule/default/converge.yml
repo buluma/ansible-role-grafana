@@ -1,12 +1,24 @@
 ---
 - name: Converge
   hosts: all
-  become: yes
-  gather_facts: yes
+  become: true
+  gather_facts: true
+  vars:
+    grafana_security:
+      admin_user: admin
+      admin_password: password
 
-  roles:
-    - role: ansible-role-grafana
-      vars:
-        grafana_security:
-          admin_user: admin
-          admin_password: password
+  tasks:
+    - name: Converge Grafana and report service failures
+      block:
+        - name: Apply Grafana role
+          ansible.builtin.import_role:
+            name: ansible-role-grafana
+      rescue:
+        - name: Read Grafana service journal
+          ansible.builtin.command: journalctl --unit=grafana-server --lines=50 --no-pager
+          register: grafana_journal
+          changed_when: false
+        - name: Report Grafana convergence failure
+          ansible.builtin.fail:
+            msg: "{{ ansible_failed_task.name }} failed. Grafana service journal: {{ grafana_journal.stdout_lines }}"
