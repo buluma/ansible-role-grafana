@@ -29,6 +29,8 @@ concurrency:
 
 jobs:
   lint:
+    env:
+      ANSIBLE_ROLES_PATH: ${{ github.workspace }}/..:${{ github.workspace }}/.ansible/roles:~/.ansible/roles
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -109,6 +111,6 @@ jobs:
         env:
           PY_COLORS: 1
           ANSIBLE_FORCE_COLOR: 1
-          ANSIBLE_ROLES_PATH: ~/.ansible/roles:${GITHUB_WORKSPACE}/ansible-role-grafana
+          ANSIBLE_ROLES_PATH: ~/.ansible/roles:${{ github.workspace }}
           image: ${{ matrix.distro.image }}
           tag: ${{ matrix.distro.tag }}

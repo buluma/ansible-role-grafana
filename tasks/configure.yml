@@ -5,7 +5,7 @@
     state: directory
     owner: root
     group: grafana
-    mode: 0644
+    mode: "0750"
   with_items:
     - "/etc/grafana"
     - "/etc/grafana/datasources"
@@ -21,7 +21,7 @@
     dest: /etc/grafana/grafana.ini
     owner: root
     group: grafana
-    mode: 0640
+    mode: "0640"
   no_log: true
   notify: Restart grafana
 
@@ -31,7 +31,7 @@
     dest: "{{ grafana_auth.ldap.config_file | default('/etc/grafana/ldap.toml') }}"
     owner: root
     group: grafana
-    mode: 0640
+    mode: "0640"
   when:
     - "'ldap' in grafana_auth"
     - "'enabled' not in grafana_auth.ldap or grafana_auth.ldap.enabled"
@@ -42,7 +42,7 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    mode: 0755
+    mode: "0755"
     owner: "grafana"
     group: "grafana"
   with_items:
@@ -52,12 +52,15 @@
     - "{{ grafana_data_dir }}/plugins"
 
 - name: configure | Grafana socket setup
+  when:
+    - grafana_server.protocol is defined and grafana_server.protocol == 'socket'
+    - grafana_server.socket | dirname != '/var/run'
   block:
     - name: configure | Create grafana socket directory
       ansible.builtin.file:
         path: "{{ grafana_server.socket | dirname }}"
         state: directory
-        mode: 0775
+        mode: "0775"
         owner: "grafana"
         group: "grafana"
 
@@ -67,10 +70,7 @@
         dest: /etc/tmpfiles.d/grafana.conf
         owner: root
         group: root
-        mode: 0644
-  when:
-    - grafana_server.protocol is defined and grafana_server.protocol == 'socket'
-    - grafana_server.socket | dirname != '/var/run'
+        mode: "0644"
 
 - name: configure | Enable grafana to ports lower than port 1024
   community.general.capabilities:

@@ -26,7 +26,8 @@
   register: _old_grafana_pkgs
 
 - name: install | Clean apt cache
-  ansible.builtin.command: apt clean
+  ansible.builtin.apt:
+    clean: true
   when:
     - _old_grafana_pkgs is changed
     - ansible_pkg_mgr == "apt"
@@ -37,12 +38,16 @@
     dest: "/etc/yum.repos.d/{{ grafana_yum_repo_template | basename | regex_replace('\\.j2$', '') }}"
     force: true
     backup: true
-    mode: 0644
+    mode: "0644"
   when:
     - ansible_pkg_mgr in ['yum', 'dnf']
     - grafana_manage_repo
 
 - name: install | Signing key import
+  when:
+    - ansible_pkg_mgr == "apt"
+    - grafana_manage_repo
+  environment: "{{ grafana_environment }}"
   block:
     - name: install | Import grafana GPG signing key [Debian/Ubuntu]
       ansible.builtin.apt_key:
@@ -63,10 +68,6 @@
       until: _update_apt_cache is succeeded
       retries: 5
       delay: 2
-  when:
-    - ansible_pkg_mgr == "apt"
-    - grafana_manage_repo
-  environment: "{{ grafana_environment }}"
 
 - name: install | Install grafana
   ansible.builtin.package:

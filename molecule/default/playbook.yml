@@ -1,8 +1,9 @@
 ---
-- hosts: all
+- name: Test Grafana default configuration
+  hosts: all
   any_errors_fatal: true
   roles:
-    - buluma.grafana
+    - ansible-role-grafana
   vars:
     grafana_security:
       admin_user: admin
