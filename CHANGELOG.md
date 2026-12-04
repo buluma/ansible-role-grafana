@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased](https://github.com/buluma/ansible-role-grafana/tree/HEAD)
+
+[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.2.0...HEAD)
+
+**Merged pull requests:**
+
+- ANS-93: Use explicit facts in the Grafana role [\#15](https://github.com/buluma/ansible-role-grafana/pull/15) ([buluma](https://github.com/buluma))
+
 ## [v0.2.0](https://github.com/buluma/ansible-role-grafana/tree/v0.2.0) (2026-12-03)
 
 [Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.1.0...v0.2.0)
