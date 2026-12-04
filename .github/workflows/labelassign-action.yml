@@ -13,6 +13,8 @@ on:
 
 jobs:
   build:
+    # Dependabot-triggered runs get a read-only token, so labelling fails with 403.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: "Label and Assign Issue/PR"
