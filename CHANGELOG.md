@@ -1,12 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/buluma/ansible-role-grafana/tree/HEAD)
+## [v0.2.0](https://github.com/buluma/ansible-role-grafana/tree/v0.2.0) (2026-12-03)
 
-[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.1.0...HEAD)
+[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.1.0...v0.2.0)
 
 **Closed issues:**
 
 - Update buluma/todo-to-issue-action@v1.0.1 @buluma [\#11](https://github.com/buluma/ansible-role-grafana/issues/11)
+- Update action [\#10](https://github.com/buluma/ansible-role-grafana/issues/10)
+- rebuild action [\#9](https://github.com/buluma/ansible-role-grafana/issues/9)
 
 **Merged pull requests:**
 
