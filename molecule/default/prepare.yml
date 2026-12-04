@@ -6,3 +6,16 @@
 
   roles:
     - role: buluma.bootstrap
+
+  tasks:
+    - name: Seed Grafana sources from previous role versions
+      ansible.builtin.copy:
+        dest: "/etc/apt/sources.list.d/{{ item.filename }}"
+        content: "{{ item.source }}\n"
+        mode: "0644"
+      loop:
+        - filename: packages_grafana_com_oss_deb.list
+          source: deb https://packages.grafana.com/oss/deb stable main
+        - filename: apt_grafana_com.list
+          source: deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stable main
+      when: ansible_facts['pkg_mgr'] == 'apt'

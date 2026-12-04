@@ -1,7 +1,7 @@
 ---
 - name: Verify Grafana is healthy
   hosts: all
-  gather_facts: false
+  gather_facts: true
   tasks:
     - name: Query Grafana health endpoint
       ansible.builtin.uri:
@@ -15,3 +15,17 @@
       ansible.builtin.assert:
         that:
           - grafana_health.json.database == "ok"
+
+    - name: Verify Grafana's APT source migration
+      ansible.builtin.stat:
+        path: "/etc/apt/sources.list.d/{{ item.filename }}"
+      register: grafana_apt_source
+      failed_when: grafana_apt_source.stat.exists != item.exists
+      loop:
+        - filename: packages_grafana_com_oss_deb.list
+          exists: false
+        - filename: apt_grafana_com.list
+          exists: false
+        - filename: grafana.sources
+          exists: true
+      when: ansible_facts['pkg_mgr'] == 'apt'

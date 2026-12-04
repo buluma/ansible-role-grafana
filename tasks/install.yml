@@ -1,5 +1,17 @@
 ---
 
+# Remove legacy sources before refreshing APT, since their signing keys can expire.
+- name: install | Remove legacy Grafana APT sources
+  ansible.builtin.file:
+    path: "/etc/apt/sources.list.d/{{ item }}"
+    state: absent
+  loop:
+    - packages_grafana_com_oss_deb.list
+    - apt_grafana_com.list
+  when:
+    - ansible_pkg_mgr == "apt"
+    - grafana_manage_repo
+
 - name: install | Update cache and install deps
   block:
     - name: install | Update apt cache
@@ -65,21 +77,27 @@
       retries: 5
       delay: 2
 
-    - name: install | Remove the legacy Grafana APT source
-      ansible.builtin.apt_repository:
-        repo: deb https://packages.grafana.com/oss/deb stable main
-        state: absent
-        update_cache: false
-
     - name: install | Add grafana repository [Debian/Ubuntu]
-      ansible.builtin.apt_repository:
-        repo: deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stable main
+      ansible.builtin.deb822_repository:
+        name: grafana
+        types: deb
+        uris: https://apt.grafana.com
+        suites: stable
+        components: main
+        signed_by: /etc/apt/keyrings/grafana.asc
         state: present
+      register: _grafana_deb822_repository
+
+    # deb822_repository does not refresh the package cache, apt_repository did.
+    - name: install | Update apt cache [Debian/Ubuntu]  # noqa: no-handler
+      ansible.builtin.apt:
         update_cache: true
       register: _update_apt_cache
       until: _update_apt_cache is succeeded
       retries: 5
       delay: 2
+      when:
+        - _grafana_deb822_repository is changed
 
 - name: install | Install grafana
   ansible.builtin.package:
