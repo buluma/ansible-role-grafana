@@ -7,6 +7,7 @@
 **Merged pull requests:**
 
 - ANS-93: Use explicit facts in the Grafana role [\#15](https://github.com/buluma/ansible-role-grafana/pull/15) ([buluma](https://github.com/buluma))
+- Bump ansible/ansible-lint from 26.11.0 to 26.11.1 [\#14](https://github.com/buluma/ansible-role-grafana/pull/14) ([dependabot[bot]](https://github.com/apps/dependabot))
 - Bump actions/checkout from 3 to 7 [\#13](https://github.com/buluma/ansible-role-grafana/pull/13) ([dependabot[bot]](https://github.com/apps/dependabot))
 
 ## [v0.2.0](https://github.com/buluma/ansible-role-grafana/tree/v0.2.0) (2026-12-03)
