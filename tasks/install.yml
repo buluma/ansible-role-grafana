@@ -9,7 +9,7 @@
     - packages_grafana_com_oss_deb.list
     - apt_grafana_com.list
   when:
-    - ansible_pkg_mgr == "apt"
+    - ansible_facts['pkg_mgr'] == "apt"
     - grafana_manage_repo
 
 - name: install | Update cache and install deps
@@ -20,7 +20,7 @@
       register: _pre_update_apt_cache
       until: _pre_update_apt_cache is succeeded
       when:
-        - ansible_pkg_mgr == "apt"
+        - ansible_facts['pkg_mgr'] == "apt"
 
     - name: install | Install dependencies
       ansible.builtin.package:
@@ -42,7 +42,7 @@
   changed_when: _old_grafana_pkgs is changed
   when:
     - _old_grafana_pkgs is changed
-    - ansible_pkg_mgr == "apt"
+    - ansible_facts['pkg_mgr'] == "apt"
 
 - name: install | Add grafana repository file [RHEL/CentOS]
   ansible.builtin.template:
@@ -52,12 +52,12 @@
     backup: true
     mode: "0644"
   when:
-    - ansible_pkg_mgr in ['yum', 'dnf']
+    - ansible_facts['pkg_mgr'] in ['yum', 'dnf']
     - grafana_manage_repo
 
 - name: install | Signing key import
   when:
-    - ansible_pkg_mgr == "apt"
+    - ansible_facts['pkg_mgr'] == "apt"
     - grafana_manage_repo
   environment: "{{ grafana_environment }}"
   block:
