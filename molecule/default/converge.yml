@@ -25,6 +25,39 @@
         - name: Apply Grafana role
           ansible.builtin.import_role:
             name: ansible-role-grafana
+        # Load the provisioned datasources before adding one through the API:
+        # Grafana makes the first datasource in an org the default, which would
+        # make the API datasource differ on the idempotence run.
+        - name: Restart Grafana with the provisioned datasources
+          ansible.builtin.meta: flush_handlers
+
+        - name: Wait for Grafana to answer after the restart
+          ansible.builtin.uri:
+            url: http://127.0.0.1:3000/api/health
+          register: grafana_health
+          until: grafana_health.status == 200
+          retries: 15
+          delay: 2
+
+        # Provisioning writes the whole datasource list; the API path maps fields
+        # one by one, so check that jsonData and secureJsonData get through it.
+        - name: Create a datasource through the Grafana API
+          ansible.builtin.include_role:
+            name: ansible-role-grafana
+            tasks_from: datasources
+          vars:
+            grafana_use_provisioning: false
+            grafana_datasources:
+              - name: "InfluxDB Flux"
+                type: "influxdb"
+                access: "proxy"
+                url: "http://influxdb.example.com:8086"
+                jsonData:
+                  version: "Flux"
+                  organization: "molecule"
+                  defaultBucket: "molecule-bucket"
+                secureJsonData:
+                  token: "molecule-token"
       rescue:
         - name: Read Grafana service journal
           ansible.builtin.command: journalctl --unit=grafana-server --lines=50 --no-pager
