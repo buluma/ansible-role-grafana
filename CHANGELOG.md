@@ -2,7 +2,15 @@
 
 ## [Unreleased](https://github.com/buluma/ansible-role-grafana/tree/HEAD)
 
-[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.3.0...HEAD)
+[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.3.1...HEAD)
+
+**Implemented enhancements:**
+
+- Stop Release Drafter running on Dependabot and Renovate branch pushes [\#21](https://github.com/buluma/ansible-role-grafana/pull/21) ([buluma](https://github.com/buluma))
+
+## [v0.3.1](https://github.com/buluma/ansible-role-grafana/tree/v0.3.1) (2026-12-19)
+
+[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.3.0...v0.3.1)
 
 **Merged pull requests:**
 
