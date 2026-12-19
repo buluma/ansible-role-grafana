@@ -114,7 +114,7 @@
         content: |
           apiVersion: 1
           providers:
-           - name: dashboards | 'default'
+           - name: 'default'
              orgId: 1
              folder: ''
              type: file
@@ -140,7 +140,8 @@
       ansible.builtin.copy:
         src: "{{ item }}"
         dest: "{{ grafana_data_dir }}/dashboards/{{ item | basename }}"
-        mode: "0644"
+        # Match the mode the "provisioned dashboards changed" handler sets, so reruns stay unchanged.
+        mode: "0640"
       with_fileglob:
         - "{{ _tmp_dashboards.path }}/*"
         - "{{ grafana_dashboards_dir }}/*.json"

@@ -7,6 +7,17 @@
     grafana_security:
       admin_user: admin
       admin_password: password
+    # No real backends: Grafana provisions datasources without contacting them.
+    grafana_datasources:
+      - name: "VictoriaMetrics"
+        type: "prometheus"
+        access: "proxy"
+        url: "http://victoriametrics.example.com:8428"
+      - name: "InfluxDB"
+        type: "influxdb"
+        access: "proxy"
+        url: "http://influxdb.example.com:8086"
+    grafana_dashboards_dir: "{{ playbook_dir }}/dashboards"
 
   tasks:
     - name: Converge Grafana and report service failures
