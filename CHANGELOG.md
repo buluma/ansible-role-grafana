@@ -2,7 +2,15 @@
 
 ## [Unreleased](https://github.com/buluma/ansible-role-grafana/tree/HEAD)
 
-[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.2.0...HEAD)
+[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.3.0...HEAD)
+
+**Merged pull requests:**
+
+- Pass jsonData and secureJsonData through the API datasource path [\#19](https://github.com/buluma/ansible-role-grafana/pull/19) ([buluma](https://github.com/buluma))
+
+## [v0.3.0](https://github.com/buluma/ansible-role-grafana/tree/v0.3.0) (2026-12-19)
+
+[Full Changelog](https://github.com/buluma/ansible-role-grafana/compare/v0.2.0...v0.3.0)
 
 **Merged pull requests:**
 
