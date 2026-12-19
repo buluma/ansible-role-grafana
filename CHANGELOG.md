@@ -6,6 +6,7 @@
 
 **Merged pull requests:**
 
+- Test datasource and dashboard provisioning in Molecule [\#18](https://github.com/buluma/ansible-role-grafana/pull/18) ([buluma](https://github.com/buluma))
 - Bump release-drafter/release-drafter from 5 to 7 [\#17](https://github.com/buluma/ansible-role-grafana/pull/17) ([dependabot[bot]](https://github.com/apps/dependabot))
 - Bump buluma/gh-action-auto-merge-dependabot-updates from 1.0.8 to 1.1.0 [\#16](https://github.com/buluma/ansible-role-grafana/pull/16) ([dependabot[bot]](https://github.com/apps/dependabot))
 - ANS-93: Use explicit facts in the Grafana role [\#15](https://github.com/buluma/ansible-role-grafana/pull/15) ([buluma](https://github.com/buluma))
