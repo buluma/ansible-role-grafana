@@ -16,6 +16,49 @@
         that:
           - grafana_health.json.database == "ok"
 
+    - name: Query provisioned Grafana datasources
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:3000/api/datasources/name/{{ item.name }}"
+        user: admin
+        password: password
+        force_basic_auth: true
+      register: grafana_datasource
+      until: grafana_datasource.status == 200
+      retries: 10
+      delay: 2
+      loop:
+        - name: VictoriaMetrics
+          type: prometheus
+          url: http://victoriametrics.example.com:8428
+        - name: InfluxDB
+          type: influxdb
+          url: http://influxdb.example.com:8086
+
+    - name: Verify provisioned Grafana datasources
+      ansible.builtin.assert:
+        that:
+          - item.json.type == item.item.type
+          - item.json.url == item.item.url
+      loop: "{{ grafana_datasource.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"
+
+    - name: Search for the provisioned Grafana dashboard
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3000/api/search?query=Molecule%20Provisioning
+        user: admin
+        password: password
+        force_basic_auth: true
+      register: grafana_dashboard_search
+      until: grafana_dashboard_search.json | default([]) | selectattr('uid', 'equalto', 'molecule-provisioning') | list | length == 1
+      retries: 15
+      delay: 2
+
+    - name: Verify the provisioned Grafana dashboard
+      ansible.builtin.assert:
+        that:
+          - (grafana_dashboard_search.json | selectattr('uid', 'equalto', 'molecule-provisioning') | first).title == "Molecule Provisioning"
+
     - name: Verify Grafana's APT source migration
       ansible.builtin.stat:
         path: "/etc/apt/sources.list.d/{{ item.filename }}"
