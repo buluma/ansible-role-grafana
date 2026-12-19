@@ -76,6 +76,43 @@
         that:
           - (grafana_dashboard_search.json | selectattr('uid', 'equalto', 'molecule-provisioning') | first).title == "Molecule Provisioning"
 
+    - name: Search for the Grafana dashboard downloaded from grafana.com
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3000/api/search?query=Node%20Exporter%20Full
+        user: admin
+        password: password
+        force_basic_auth: true
+      register: grafana_net_dashboard_search
+      until: grafana_net_dashboard_search.json | default([]) | selectattr('uid', 'equalto', 'rYdddlPWk') | list | length == 1
+      retries: 15
+      delay: 2
+
+    # The role downloads grafana.com dashboards into a temporary directory on
+    # the controller; it must remove it again on every run.
+    - name: Find temporary directories on the controller
+      ansible.builtin.find:
+        paths: "{{ lookup('ansible.builtin.env', 'TMPDIR') | default('/tmp', true) }}"
+        patterns: "ansible.*"
+        file_type: directory
+      delegate_to: localhost
+      become: false
+      register: grafana_controller_tmpdirs
+
+    - name: Find downloaded dashboards left in them
+      ansible.builtin.find:
+        paths: "{{ grafana_controller_tmpdirs.files | map(attribute='path') | list }}"
+        patterns: "1860.json"
+      delegate_to: localhost
+      become: false
+      register: grafana_controller_leftovers
+      when: grafana_controller_tmpdirs.matched > 0
+
+    - name: Verify no downloaded dashboards are left on the controller
+      ansible.builtin.assert:
+        that:
+          - grafana_controller_leftovers.matched | default(0) == 0
+        fail_msg: "Leftover dashboard downloads: {{ grafana_controller_leftovers.files | default([]) | map(attribute='path') | list }}"
+
     - name: Verify Grafana's APT source migration
       ansible.builtin.stat:
         path: "/etc/apt/sources.list.d/{{ item.filename }}"
