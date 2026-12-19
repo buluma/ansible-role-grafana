@@ -6,6 +6,7 @@
 
 **Merged pull requests:**
 
+- Download grafana.net dashboards with get\_url and remove the controller temp dir [\#20](https://github.com/buluma/ansible-role-grafana/pull/20) ([buluma](https://github.com/buluma))
 - Pass jsonData and secureJsonData through the API datasource path [\#19](https://github.com/buluma/ansible-role-grafana/pull/19) ([buluma](https://github.com/buluma))
 
 ## [v0.3.0](https://github.com/buluma/ansible-role-grafana/tree/v0.3.0) (2026-12-19)
