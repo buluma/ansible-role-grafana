@@ -18,6 +18,11 @@
         access: "proxy"
         url: "http://influxdb.example.com:8086"
     grafana_dashboards_dir: "{{ playbook_dir }}/dashboards"
+    # Downloaded on the controller from grafana.com.
+    grafana_dashboards:
+      - dashboard_id: "1860"
+        revision_id: "37"
+        datasource: "VictoriaMetrics"
 
   tasks:
     - name: Converge Grafana and report service failures
