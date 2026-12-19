@@ -43,6 +43,23 @@
       loop_control:
         label: "{{ item.item.name }}"
 
+    - name: Query the Grafana datasource created through the API
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3000/api/datasources/name/InfluxDB%20Flux
+        user: admin
+        password: password
+        force_basic_auth: true
+      register: grafana_api_datasource
+
+    - name: Verify the API datasource kept its jsonData and secureJsonData
+      ansible.builtin.assert:
+        that:
+          - grafana_api_datasource.json.type == "influxdb"
+          - grafana_api_datasource.json.jsonData.version | default("") == "Flux"
+          - grafana_api_datasource.json.jsonData.organization | default("") == "molecule"
+          - grafana_api_datasource.json.jsonData.defaultBucket | default("") == "molecule-bucket"
+          - grafana_api_datasource.json.secureJsonFields.token | default(false)
+
     - name: Search for the provisioned Grafana dashboard
       ansible.builtin.uri:
         url: http://127.0.0.1:3000/api/search?query=Molecule%20Provisioning
